@@ -1,9 +1,48 @@
-# Response to the refactoring prompt
-
-Tool: Claude Code (model Claude Fable 5.2), coding agent. Date: 2026-11-27.
-Prompt: `ai/05-refactoring-prompt.md`. The agent's complete final report follows, unedited.
-
 ---
+id: 6
+date: 2026-11-27
+tool: Claude Code (Anthropic CLI, terminal)
+model: Claude Fable 5.2
+stage: refactoring
+---
+## Prompt summary
+
+Remove duplication: generate the PHP config from content, placeholders for limits, build validation, dead code
+
+Recording notes: Prompt: the "Exact prompt" section below. The agent's complete final report follows, unedited.
+
+## Exact prompt
+
+````text
+Refactor `/Users/admin/personal-site` to remove the duplication and fragility listed below without changing what visitors see or how the form behaves. The defects from `ai/04-debugging-prompt.md` are already fixed; do not undo them.
+
+## Context to read
+
+`AGENTS.md` (the rule "every visible string lives in `content/<lang>.json`" is the reason for this step), `docs/03-design.md`, `build.py`, `src/contact.php`, `src/assets/js/main.js`, `src/assets/css/style.css`, `content/*.json`, `tests/test_site.py`, and review findings 3, 13, 17, 18, 19 and 21 in `ai/03-review-response.md`.
+
+## Changes
+
+1. **Single source for server texts and limits (finding 3, 13).** `src/contact.php` hard-codes its localised result-page strings, the GitHub URL, the language list and the five length limits. Move the strings into `content/<lang>.json` under a new `result` key (same keys in all three files), and have `build.py` write a generated `dist/contact.config.php` that returns one PHP array with the texts, limits, languages and GitHub URL taken from `content/*.json` and `shared.json`. `contact.php` loads it with `require __DIR__ . '/contact.config.php'`. Generate PHP string literals safely: single-quoted, with backslash and single quote escaped. Deny direct web access to `contact.config.php` in `src/htaccess/root.htaccess`. The external link on the result page must follow the project convention (`target="_blank"`, `rel="noopener noreferrer"`, new-tab note from content).
+2. **Hints that cannot drift (finding 3).** The hint and validation strings repeat the numeric limits in prose. Replace the numbers with `{min}` and `{max}` placeholders in the content files and substitute them from `shared.json` in `build.py` (and from the config in PHP).
+3. **Validation limits rendered once (finding 18).** Remove `data-min` / `data-max`; read `minLength` / `maxLength` in `main.js`.
+4. **Build validation and atomic output (finding 17).** Before rendering, check that every subject, project, page id and status in `shared.json` has matching content keys in all three languages and that no content subject or project is missing from `shared.json`; fail with a clear `BuildError` message. Build into a temporary directory and replace `dist/` only on success.
+5. **Asterisk (finding 19).** Take the required-field marker from one place so the note and the marker cannot disagree.
+6. **Dead code (finding 21).** Remove CSS classes without rules or rules without elements, the duplicate colour declaration, and unused function parameters.
+
+## Rules
+
+- Behaviour-preserving: apart from the generated config file, the placeholders being filled in, and removed unused attributes and classes, the built HTML must be the same as before. Diff `dist/` before and after and explain every difference in the report.
+- Update tests that read the old PHP constants so they check the generated config instead; add a test that the config exists, contains the limits from `shared.json` and all `result` keys for the three languages, and is denied by `.htaccess`. The suite must pass.
+- Update the repository map in `AGENTS.md` and the architecture section of `docs/03-design.md` for the generated file.
+- PHP cannot be run here: re-read every PHP line you touch and state that you did.
+- Do not commit.
+
+## Report back
+
+What changed per item, the `dist/` diff summary, test count and result, and anything unverified.
+````
+
+## Complete response
 
 The refactoring from `ai/05-refactoring-prompt.md` is done in `/Users/admin/personal-site`, nothing committed. The suite passes: 60 tests, OK (57 before, 3 added). PHP is not installed here, so `contact.php` and the generated config were never executed.
 
@@ -62,3 +101,19 @@ The refactoring from `ai/05-refactoring-prompt.md` is done in `/Users/admin/pers
 - **Kazakh suffixes:** "{min}-ден" and "{min}-нан" follow vowel harmony for the current numbers (2, 10). A changed limit may need the suffix edited by hand.
 - **Rate period:** "30 seconds" and "half a minute" in the privacy and rate texts are still prose beside `RATE_SECONDS`; this was outside the listed limits. The existing test still ties the privacy text to the constant.
 - **Other docs:** `README.md` and `docs/diagrams/component.puml` do not mention the generated config; they were not in scope.
+
+## Output used
+
+Generated `contact.config.php`, `{min}`/`{max}` placeholders, atomic build, 60 tests
+
+## Problems found
+
+The agent correctly refused one requested removal (the "duplicate" colour)
+
+## Changes made
+
+Kept the rule with a comment
+
+## Verification sources
+
+Byte-level diff of `dist/` before and after; test suite

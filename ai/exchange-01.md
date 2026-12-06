@@ -1,10 +1,25 @@
-# Response to the planning prompt
+---
+id: 1
+date: 2026-11-24
+tool: Claude Code (Anthropic CLI, terminal)
+model: Claude Fable 5.2
+stage: planning
+---
+## Prompt summary
 
-Tool: Claude Code (model Claude Fable 5.2). Date: 2026-11-24.
-Prompt: `ai/00-planning-prompt.md`. The assistant read all 54 slides and answered with the text below.
+Read the assignment, ask questions first, then complete every requirement
+
+Recording notes: This is the author's first message in the session, exactly as typed, with the assignment PDF attached by path.
+Prompt: the "Exact prompt" section below. The assistant read all 54 slides and answered with the text below.
 One edit was made before publishing: the author's student ID, which the assistant quoted in question 12, is replaced by `[student ID]` because it is a private identifier.
 
----
+## Exact prompt
+
+````text
+/Users/admin/Downloads/Lesson\ 14\ -\ Software\ Engineering\ -\ TSIS\ 01.pdf  observe these task if there were questions first ask me then do it , complete all requierements in that file
+````
+
+## Complete response
 
 I read all 54 slides. TSIS #01 is a trilingual (KZ/RU/EN) personal website on InfinityFree plus an evidence package: `01_Report.pdf`, a repository, `03_AI_Evidence.pdf`, `04_Demo.txt` and `05_presentation.pptx`, due 6 December 2026.
 
@@ -59,3 +74,19 @@ Once you answer, I'll go through all eight tasks in order, from requirements to 
 | Languages | Kazakh, Russian, English |
 | User testing | One other person, recorded as "Tester 1" |
 | Teacher checkpoints | None held yet |
+
+## Output used
+
+19 clarifying questions; decisions table; requirements, privacy review and design documents
+
+## Problems found
+
+The assistant assumed a Telegram bot it had no details about; it proposed listing in-progress subjects as "completed"
+
+## Changes made
+
+Bot verified in Telegram before being listed; subjects labelled "in progress"
+
+## Verification sources
+
+Author's answers; the running bot `@merey_jobfinder_bot`; assignment slides
