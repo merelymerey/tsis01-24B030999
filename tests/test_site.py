@@ -676,8 +676,8 @@ class TestCourseMarkers(SiteTestCase):
 
     SECTIONS = ("intro", "education", "subjects", "activities", "projects", "plans", "contact", "privacy")
 
-    def test_ac01_language_buttons_have_test_ids_on_every_page(self):
-        """AC-01 (FR-02): every language page has lang-kk, lang-ru and lang-en controls to the same page."""
+    def test_ac16_language_buttons_have_test_ids_on_every_page(self):
+        """AC-16 (FR-13): every language page has lang-kk, lang-ru and lang-en controls to the same page."""
         for item in self.each_page():
             lang, pid, file_name, path, doc = item
             with self.subTest(page=item.label):
@@ -687,15 +687,15 @@ class TestCourseMarkers(SiteTestCase):
                     target, _ = resolve(nodes[0].attrs["href"], path)
                     self.assertEqual(target, DIST / code / file_name)
 
-    def test_ac01_target_page_declares_its_language(self):
-        """AC-01: the page each switch opens declares that language in <html lang>."""
+    def test_ac16_target_page_declares_its_language(self):
+        """AC-16 (FR-13): the page each switch opens declares that language in <html lang>."""
         for item in self.each_page():
             lang, _, _, _, doc = item
             with self.subTest(page=item.label):
                 self.assertEqual(doc.find("html").attrs.get("lang"), lang)
 
-    def test_fr01_every_section_marker_is_present_in_each_language(self):
-        """FR-01..FR-07: all eight data-section blocks exist in every language."""
+    def test_ac16_every_section_marker_is_present_in_each_language(self):
+        """AC-16 (FR-13): all eight data-section blocks exist in every language."""
         for code in LANGS:
             found = set()
             for item in self.each_page():

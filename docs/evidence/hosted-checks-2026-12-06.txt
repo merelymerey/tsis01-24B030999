@@ -1,0 +1,14 @@
+Hosted checks on https://merey.freedev.app, 2026-12-06, Playwright (Chromium) driven from Claude Code, plus openssl.
+Run before the iteration-3 upload (site content otherwise identical).
+
+hosts contacted by kk/contact.html: ["merey.freedev.app"]
+cookies set for merey.freedev.app: __test (InfinityFree anti-bot check; other cookies in the browser profile belong to other sites)
+empty submit on kk/contact.html: errors=["Есіміңізді жазыңыз.","Хабарлама жазыңыз."] focused=name
+/no-such-page-xyz: 404
+/data/: 403
+/data/messages.jsonl: 403
+/contact.config.php: 403
+/.htaccess: no content served (net::ERR_EMPTY_RESPONSE)
+https headers (/ru/projects.html): csp=default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none' | nosniff=nosniff | xfo=DENY
+certificate: subject CN=freedev.app, SAN DNS:freedev.app, DNS:*.freedev.app; issuer ZeroSSL ECC DV SSL CA 2; notAfter Feb 2 23:59:59 2027 GMT
+http:// (port 80) could not be reached from this network on 2026-12-06 (curl timeout); the HTTP-to-HTTPS redirect result is from 2026-11-27 (T-14).

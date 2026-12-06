@@ -1,0 +1,132 @@
+Sun Dec  6 19:15:19 +05 2026
+test_ac12_menu_button_has_state_and_controls_navigation (test_site.TestAccessibility.test_ac12_menu_button_has_state_and_controls_navigation)
+AC-12 / AC-07: the menu button has aria-expanded and aria-controls pointing to the nav. ... ok
+test_ac12_skip_link_is_first_focusable_and_target_exists (test_site.TestAccessibility.test_ac12_skip_link_is_first_focusable_and_target_exists)
+AC-12 (FR-10): the skip link is the first focusable element and points to <main>. ... ok
+test_ac12_submit_button_keeps_focus_while_sending (test_site.TestAccessibility.test_ac12_submit_button_keeps_focus_while_sending)
+AC-12 (D-09): the submit button is marked aria-disabled, never disabled, while a message is sent. ... ok
+test_ac13_exactly_one_h1_and_heading_order (test_site.TestAccessibility.test_ac13_exactly_one_h1_and_heading_order)
+AC-13 / NFR-03: exactly one non-empty h1; heading levels are not skipped. ... ok
+test_ac13_form_controls_have_labels_and_aria_references_resolve (test_site.TestAccessibility.test_ac13_form_controls_have_labels_and_aria_references_resolve)
+AC-13 / NFR-03: every form control has a label; aria id references point to real elements. ... ok
+test_ac13_images_have_alt_and_icons_are_hidden (test_site.TestAccessibility.test_ac13_images_have_alt_and_icons_are_hidden)
+AC-13 / NFR-03: every img has alt text; decorative inline SVG is aria-hidden. ... ok
+test_ac13_landmarks (test_site.TestAccessibility.test_ac13_landmarks)
+AC-13 / NFR-03: header, nav, main and footer landmarks; h1 inside main; navs are named. ... ok
+test_nfr03_focus_style_and_reduced_motion (test_site.TestAccessibility.test_nfr03_focus_style_and_reduced_motion)
+AC-12 / NFR-03: focus outline is never removed from controls; motion only when allowed. ... ok
+test_nfr03_language_switch_name_starts_with_visible_label (test_site.TestAccessibility.test_nfr03_language_switch_name_starts_with_visible_label)
+NFR-03 (WCAG 2.5.3, D-02): each language link is named by its visible label, then the language name. ... ok
+test_ac13_html_is_well_formed (test_site.TestBuildOutput.test_ac13_html_is_well_formed)
+AC-13 / NFR-03: every tag is closed in order and ids are unique on each page. ... ok
+test_nfr07_build_produces_expected_files (test_site.TestBuildOutput.test_nfr07_build_produces_expected_files)
+NFR-07: one build command produces 3 languages x 5 pages plus the root files. ... ok
+test_ac06_server_result_page_link_follows_the_link_convention (test_site.TestContactForm.test_ac06_server_result_page_link_follows_the_link_convention)
+AC-06 (R-13): the GitHub link on the no-JavaScript result page opens safely in a new tab, with the note. ... ok
+test_ac09_ac10_ac11_localised_messages_for_every_key_the_script_uses (test_site.TestContactForm.test_ac09_ac10_ac11_localised_messages_for_every_key_the_script_uses)
+AC-09, AC-10, AC-11: every message key read by main.js exists on the page, localised. ... ok
+test_ac09_form_structure (test_site.TestContactForm.test_ac09_form_structure)
+AC-09 / AC-10 (FR-07): labelled name, contact and message fields, honeypot, POST, live region. ... ok
+test_ac09_honeypot_has_a_neutral_name (test_site.TestContactForm.test_ac09_honeypot_has_a_neutral_name)
+AC-09 (R-05, D-03): the honeypot is not named like a field that autofill tools complete. ... ok
+test_ac09_length_limits_match_between_page_script_and_server (test_site.TestContactForm.test_ac09_length_limits_match_between_page_script_and_server)
+AC-09 / NFR-05 (R-03, R-18): page, script, server and prose all take the limits from shared.json. ... ok
+test_ac10_ac11_server_fallback_texts_match_content (test_site.TestContactForm.test_ac10_ac11_server_fallback_texts_match_content)
+AC-10 / AC-11 (R-03): the no-JavaScript reply takes its languages, link and texts from the content files. ... ok
+test_ac10_ac11_status_region_stays_rendered_while_empty (test_site.TestContactForm.test_ac10_ac11_status_region_stays_rendered_while_empty)
+AC-10 / AC-11 (D-01): the live region exists before its text arrives, so the result is announced. ... ok
+test_nfr05_config_string_escaping_round_trips (test_site.TestContactForm.test_nfr05_config_string_escaping_round_trips)
+NFR-05 (R-03): build.py writes PHP strings so that quotes and backslashes cannot end the literal. ... ok
+test_nfr05_generated_form_config (test_site.TestContactForm.test_nfr05_generated_form_config)
+NFR-05 / NFR-08 (R-03): contact.config.php is generated, complete for three languages and closed to the web. ... ok
+test_ac16_every_section_marker_is_present_in_each_language (test_site.TestCourseMarkers.test_ac16_every_section_marker_is_present_in_each_language)
+AC-16 (FR-13): all eight data-section blocks exist in every language. ... ok
+test_ac16_language_buttons_have_test_ids_on_every_page (test_site.TestCourseMarkers.test_ac16_language_buttons_have_test_ids_on_every_page)
+AC-16 (FR-13): every language page has lang-kk, lang-ru and lang-en controls to the same page. ... ok
+test_ac16_target_page_declares_its_language (test_site.TestCourseMarkers.test_ac16_target_page_declares_its_language)
+AC-16 (FR-13): the page each switch opens declares that language in <html lang>. ... ok
+test_ac04_education_shows_university_major_year_and_school (test_site.TestEducation.test_ac04_education_shows_university_major_year_and_school)
+AC-04 (FR-02): the education page shows KBTU, the major, the year and the previous school. ... ok
+test_ac05_education_lists_every_subject_with_status (test_site.TestEducation.test_ac05_education_lists_every_subject_with_status)
+AC-05 (FR-03): one entry per subject in shared.json with name, description and status. ... ok
+test_ac06_every_project_is_on_each_projects_page (test_site.TestExternalLinks.test_ac06_every_project_is_on_each_projects_page)
+AC-06 (FR-05): every project in shared.json appears with its name and link. ... ok
+test_ac06_external_links_are_https_and_open_safely_in_new_tab (test_site.TestExternalLinks.test_ac06_external_links_are_https_and_open_safely_in_new_tab)
+AC-06: every external link is https, target="_blank" and rel contains noopener. ... ok
+test_ac06_shared_links_are_https (test_site.TestExternalLinks.test_ac06_shared_links_are_https)
+AC-06: all URLs configured in shared.json use https. ... ok
+test_ac01_gateway_links_to_all_language_homes (test_site.TestHome.test_ac01_gateway_links_to_all_language_homes)
+AC-01 (FR-11): the root page shows the name and links to /kk/, /ru/ and /en/. ... ok
+test_ac01_home_has_name_role_intro_and_language_switch (test_site.TestHome.test_ac01_home_has_name_role_intro_and_language_switch)
+AC-01: each home page has the author's name in h1, a role line, an intro and a language switch. ... ok
+test_ac03_kazakh_and_russian_pages_use_their_alphabets (test_site.TestInternationalisation.test_ac03_kazakh_and_russian_pages_use_their_alphabets)
+AC-03: Kazakh pages contain Kazakh-specific letters; Russian pages contain Cyrillic text. ... ok
+test_ac03_lang_attribute_and_charset (test_site.TestInternationalisation.test_ac03_lang_attribute_and_charset)
+AC-03 / NFR-08: <html lang> matches the directory and <meta charset="utf-8"> comes first. ... ok
+test_ac03_title_and_description_are_localised (test_site.TestInternationalisation.test_ac03_title_and_description_are_localised)
+AC-03 / NFR-08: non-empty title and description from the content file, different per language. ... ok
+test_nfr08_content_files_have_identical_keys_and_no_empty_strings (test_site.TestInternationalisation.test_nfr08_content_files_have_identical_keys_and_no_empty_strings)
+NFR-08 (R-01): kk.json, ru.json and en.json have the same key sets and no empty strings. ... ok
+test_nfr08_files_are_utf8_without_bom_or_mojibake (test_site.TestInternationalisation.test_nfr08_files_are_utf8_without_bom_or_mojibake)
+NFR-08 / AC-03: every text file in dist/ and content/ decodes as UTF-8, with no mojibake. ... ok
+test_nfr08_reviewed_wording_is_not_reintroduced (test_site.TestInternationalisation.test_nfr08_reviewed_wording_is_not_reintroduced)
+NFR-08 (R-01, R-03, D-12): overstated or awkward phrases removed after the review stay out. ... ok
+test_nfr08_russian_name_stays_in_the_nominative (test_site.TestInternationalisation.test_nfr08_russian_name_stays_in_the_nominative)
+NFR-08 (R-01, D-11): in ru.json the undeclined name never follows a word that governs another case. ... ok
+test_ac02_language_switch_points_to_same_page_in_each_language (test_site.TestNavigation.test_ac02_language_switch_points_to_same_page_in_each_language)
+AC-02 (FR-09): three links to the same file in /kk/, /ru/, /en/, current language marked. ... ok
+test_ac02_nfr02_internal_links_resolve (test_site.TestNavigation.test_ac02_nfr02_internal_links_resolve)
+AC-02 / NFR-02: every internal href, src and action resolves to a file (and id) in dist/. ... ok
+test_nfr02_primary_nav_links_all_pages_and_marks_current (test_site.TestNavigation.test_nfr02_primary_nav_links_all_pages_and_marks_current)
+NFR-02 (FR-10): primary nav links all five pages of the language; one aria-current="page". ... ok
+test_ac15_404_page_links_to_each_language_home (test_site.TestNotFound.test_ac15_404_page_links_to_each_language_home)
+AC-15 (FR-12): dist/404.html exists and links to the three language home pages. ... ok
+test_ac15_404_page_uses_root_relative_urls (test_site.TestNotFound.test_ac15_404_page_uses_root_relative_urls)
+AC-15: the 404 page is served at any depth, so every URL in it must start with '/'. ... ok
+test_ac15_htaccess_declares_404_document (test_site.TestNotFound.test_ac15_htaccess_declares_404_document)
+AC-15: .htaccess declares /404.html as the 404 document. ... ok
+test_nfr06_page_weight_under_budget (test_site.TestPerformance.test_nfr06_page_weight_under_budget)
+NFR-06: HTML + CSS + JS + referenced images of each page total under the NFR-06 budget. ... ok
+test_ac14_address_hash_statement_matches_the_handler (test_site.TestPrivacy.test_ac14_address_hash_statement_matches_the_handler)
+AC-14 (D-08): expired address hashes are pruned on every request, and the statement says so plainly. ... ok
+test_ac14_no_cookies_analytics_or_remote_calls_in_code (test_site.TestPrivacy.test_ac14_no_cookies_analytics_or_remote_calls_in_code)
+AC-14 / NFR-04: the script and the form handler set no cookies and call no other host. ... ok
+test_ac14_no_inline_handlers_scripts_or_styles (test_site.TestPrivacy.test_ac14_no_inline_handlers_scripts_or_styles)
+AC-14 / NFR-05: no inline event handlers, inline scripts or inline styles (CSP default-src 'self'). ... ok
+test_ac14_no_insecure_or_third_party_resources (test_site.TestPrivacy.test_ac14_no_insecure_or_third_party_resources)
+AC-14 / NFR-04: no http:// or // resources and no script, style, image or form on another origin. ... ok
+test_ac14_no_private_identifiers_in_content_sources (test_site.TestPrivacy.test_ac14_no_private_identifiers_in_content_sources)
+NFR-04 (R-02): the content files themselves hold no e-mail, phone number or student ID. ... ok
+test_ac14_no_private_identifiers_in_dist (test_site.TestPrivacy.test_ac14_no_private_identifiers_in_dist)
+AC-14 / NFR-04 (R-02): no e-mail address, phone number or student ID anywhere in dist/. ... ok
+test_ac14_privacy_statement_on_each_contact_page (test_site.TestPrivacy.test_ac14_privacy_statement_on_each_contact_page)
+AC-14 (FR-08): each contact page has the privacy section with every statement from the content file. ... ok
+test_ac08_stylesheet_has_min_width_breakpoint_with_inline_nav (test_site.TestResponsive.test_ac08_stylesheet_has_min_width_breakpoint_with_inline_nav)
+AC-07 / AC-08: mobile-first CSS; a min-width media query hides the menu button and shows the nav. ... ok
+test_nfr01_no_fixed_width_above_320px (test_site.TestResponsive.test_nfr01_no_fixed_width_above_320px)
+AC-07 / NFR-01: no rule fixes a width above 320 px (static check for horizontal scroll). ... ok
+test_nfr01_privacy_box_is_separated_from_the_form (test_site.TestResponsive.test_nfr01_privacy_box_is_separated_from_the_form)
+NFR-01 (D-10): the privacy card keeps a top margin, set after .card resets it to 0. ... ok
+test_nfr01_viewport_meta_on_every_page (test_site.TestResponsive.test_nfr01_viewport_meta_on_every_page)
+AC-07 / NFR-01: every page has a device-width viewport meta that does not block zoom. ... ok
+test_nfr05_cross_site_posts_are_rejected (test_site.TestSecurity.test_nfr05_cross_site_posts_are_rejected)
+NFR-05 (D-05): a POST whose Origin host differs from the Host header is answered with 400. ... ok
+test_nfr05_data_directory_is_closed (test_site.TestSecurity.test_nfr05_data_directory_is_closed)
+NFR-05 (R-05): dist/data/.htaccess denies all web access to stored messages. ... ok
+test_nfr05_form_handler_validates_on_the_server (test_site.TestSecurity.test_nfr05_form_handler_validates_on_the_server)
+NFR-05 (R-05): contact.php is POST-only, checks the honeypot and every limit, escapes output. ... ok
+test_nfr05_format_characters_are_stripped_before_measuring (test_site.TestSecurity.test_nfr05_format_characters_are_stripped_before_measuring)
+NFR-05 (D-07): clean_field removes Unicode format characters, so invisible text cannot pass the limits. ... ok
+test_nfr05_no_secrets_in_repository (test_site.TestSecurity.test_nfr05_no_secrets_in_repository)
+NFR-05 (R-07): no file in the repository (except .git and dist) matches a secret pattern. ... ok
+test_nfr05_php_errors_are_not_displayed (test_site.TestSecurity.test_nfr05_php_errors_are_not_displayed)
+NFR-05 (D-06): contact.php switches display_errors off before anything else runs. ... ok
+test_nfr05_rate_hit_is_recorded_only_after_a_successful_store (test_site.TestSecurity.test_nfr05_rate_hit_is_recorded_only_after_a_successful_store)
+NFR-05 (R-05, D-04): a failed store does not block the retry; the message file is capped at 1 MB. ... ok
+test_nfr05_root_htaccess_forces_https (test_site.TestSecurity.test_nfr05_root_htaccess_forces_https)
+NFR-05: dist/.htaccess redirects plain HTTP to HTTPS with a permanent redirect. ... ok
+
+----------------------------------------------------------------------
+Ran 63 tests in 0.757s
+
+OK
