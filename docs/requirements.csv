@@ -1,0 +1,48 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"The home page shows the author's name, role, a short introduction and a clearly visible language selector.",high,1
+FR-02,FR,,"The education page presents KBTU, the major and year of study, and the previous high school.",high,1
+FR-03,FR,,The education page presents a learning portfolio: selected subjects with accurate descriptions and their status (completed / in progress).,high,1
+FR-04,FR,,"The activities page presents interests, achievements and extracurricular activities.",high,1
+FR-05,FR,,"The projects page presents projects as evidence of skills, with external links only where they are safe to publish.",high,1
+FR-06,FR,,The activities page presents future study and career plans.,high,1
+FR-07,FR,,The contact page provides professional links and a contact form with client-side and server-side validation.,high,1
+FR-08,FR,,The contact page contains a short privacy statement.,high,1
+FR-09,FR,,Every page offers a Kazakh / Russian / English switch that opens the same page in the chosen language and remembers the choice.,high,1
+FR-10,FR,,"Every content page (the 15 language pages) has the same primary navigation, with the current page marked, and a skip-to-content link.",high,1
+FR-11,FR,,"The root URL sends the visitor to a language version (saved choice, then browser language, then English) and offers manual links when JavaScript is off.",medium,1
+FR-12,FR,,Unknown URLs show a 404 page with links back to each language's home page.,medium,1
+FR-13,FR,,"Every language page exposes the course's automated-check markers: data-testid lang-kk/lang-ru/lang-en on the language controls and data-section blocks intro, education, subjects, activities, projects, plans, contact, privacy.",high,3
+NFR-01,NFR,,Responsiveness: All pages are usable from 320 px to 1920 px wide with no horizontal scrolling.,high,1
+NFR-02,NFR,,"Usability: Any content page is reachable from any other in one click on wide screens and in two taps (menu, link) below 760 px; language can be switched in one click at every width.",high,1
+NFR-03,NFR,,"Accessibility: Pages meet WCAG 2.1 AA for the checks we run: landmarks, one `h1`, labelled controls, alternative text, visible focus, keyboard operation, contrast of at least 4.5:1, reduced-motion support.",high,1
+NFR-04,NFR,,"Privacy: The site's own code sets no cookies and makes no analytics or third-party requests (the host adds one technical cookie, disclosed in the privacy statement). No private identifiers, phone number, address, grades or documents are published.",high,1
+NFR-05,NFR,,Security: Served over HTTPS. All form input validated on the server. No secrets in the repository. Stored messages are not web-accessible.,high,1
+NFR-06,NFR,,Performance: Each page transfers under 300 KB uncompressed (HTML + CSS + JS + images) and uses no framework or web font download.,high,1
+NFR-07,NFR,,Maintainability: Content lives in per-language JSON files separate from templates and styles; one build command produces the site; automated checks run with one command.,high,1
+NFR-08,NFR,,"Internationalisation: UTF-8 everywhere; correct `lang` attribute, title and description per language; the three content files have identical keys.",high,1
+US-01,US,FR-01,"As a visitor, I want to land on an introduction in my language so that I immediately know whose site this is.",high,1
+AC-01,AC,US-01,"Given I open the root URL, when the page loads, then I am shown a home page with the author's name, role and introduction, and a visible language selector.",high,1
+US-02,US,FR-09,"As a multilingual visitor, I want to switch language anywhere so that I never lose my place.",high,1
+AC-02,AC,US-02,"Given I am on any page in one language, when I choose another language, then the same page opens in that language.",high,1
+AC-03,AC,US-02,"Given a page in language X, when it is rendered, then its `lang` attribute, title and meta description are in language X and Kazakh/Cyrillic letters display correctly.",high,1
+US-03,US,FR-02,"As a teacher or recruiter, I want to see the author's education and coursework so that I can judge their background.",high,1
+AC-04,AC,US-03,"Given I open the education page, then I see KBTU, the major, the year of study and the previous school.",high,1
+AC-05,AC,US-03,"Given I open the education page, then I see the subject list with a description and status for each subject.",high,1
+US-04,US,FR-05,"As a recruiter, I want to see real projects so that I can verify skills.",high,1
+AC-06,AC,US-04,"Given I open the projects page, when I follow a project link, then it opens a working HTTPS page in a new tab and the site itself stays open.",high,1
+US-05,US,NFR-01,"As a mobile visitor, I want the site to fit my phone so that I can read it comfortably.",high,1
+AC-07,AC,US-05,"Given a 360 px wide screen, when I open any page, then there is no horizontal scroll and navigation works through a menu button.",high,1
+AC-08,AC,US-05,"Given a 1280 px wide screen, when I open any page, then navigation is shown inline and content uses the wider layout.",high,1
+US-06,US,FR-07,"As a visitor, I want to send a message without exposing or needing the author's personal contacts.",high,2
+AC-09,AC,US-06,"Given the contact form is empty or invalid, when I submit, then I see validation messages in the page language and focus moves to the first invalid field.",high,2
+AC-10,AC,US-06,"Given valid input, when I submit, then I see a confirmation in the page language.",high,2
+AC-11,AC,US-06,"Given the server cannot store the message, when I submit, then I see an error in the page language that points to the alternative contact link, and nothing is lost silently.",high,2
+US-07,US,NFR-03,"As a keyboard or screen-reader user, I want accessible navigation so that I can use the whole site.",high,2
+AC-12,AC,US-07,"Given I use only the keyboard, then I can reach a skip link first, every interactive element has a visible focus, and the menu can be opened and closed.",high,2
+AC-13,AC,US-07,"Given any content page, then it has landmarks, exactly one `h1`, labelled form controls and alternative text for meaningful images.",high,2
+US-08,US,FR-08,"As a privacy-conscious visitor, I want to know what happens to my data.",high,2
+AC-14,AC,US-08,"Given the contact page in any language, then a privacy statement explains what is collected and why, and the site sets no cookies and makes no third-party requests.",high,2
+US-09,US,FR-12,"As a visitor who mistypes an address, I want to get back on track.",medium,2
+AC-15,AC,US-09,"Given an unknown URL, then a 404 page offers links to the home page in each language.",medium,2
+US-10,US,FR-13,"As the course's automated browser check, I want stable markers so that I can verify language switching and content blocks without knowing the design.",high,3
+AC-16,AC,US-10,"Given any language page, When the check clicks data-testid lang-ru, Then the same page opens and <html lang> is ru; and across each language's pages all eight data-section blocks are present.",high,3
