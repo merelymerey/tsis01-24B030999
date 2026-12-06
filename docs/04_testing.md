@@ -1,8 +1,16 @@
 # T6. Testing, security and quality
 
-Test dates: 2026-11-27. Automated suite: `python3 -m unittest discover tests -v` (60 tests, all passing; output in `docs/evidence/unittest-local-2026-11-27.txt`). Hosted checks were run against `https://merey.freedev.app` in Chrome; raw output in `docs/evidence/hosted-responsive-2026-11-27.txt`, screenshots in `docs/evidence/live-*.png`.
+All tests are listed in `docs/tests.csv` (T-01 to T-22; every acceptance criterion appears at least once). IDs H-01 to H-15 below are the original names of the hosted checks T-01 to T-15.
 
-## 1. Requirements traceability
+## Automated checks
+
+- Command: `python3 -m unittest discover tests -v` (Python standard library only; the run rebuilds `src/` first).
+- Result on 2026-12-06: **63 tests, all passing**; log in `docs/evidence/unittest-local-2026-12-06.txt` (60 tests on 2026-11-27: `docs/evidence/unittest-local-2026-11-27.txt`).
+- What they cover: build output, navigation and internal links, three-language parity and `lang` / title / description, education and project content, external-link safety, responsive CSS rules, contact form markup and limits shared by page / script / server, accessibility structure, privacy (no e-mail, phone, student ID, EXIF), 404 page, security rules (`.htaccess`, `contact.php` validation, secret scan of the whole repository), page weight, and the course markers (AC-16).
+- The suite was mutation-checked when it was written: 14 deliberate faults were each caught (`ai/exchange-03.md`).
+- Browser checks on the hosted site were run with Chrome / Playwright: `docs/evidence/hosted-responsive-2026-11-27.txt`, `docs/evidence/hosted-checks-2026-12-06.txt`, `docs/evidence/hosted-markers-2026-12-06.txt`.
+
+### Requirements traceability
 
 Every acceptance criterion maps to at least one automated test and, where behaviour depends on a browser or the host, one hosted check (IDs H-xx are in section 2).
 
@@ -21,12 +29,13 @@ Every acceptance criterion maps to at least one automated test and, where behavi
 | AC-11 | FR-07 | Error states | same as AC-10, plus `test_nfr05_form_handler_validates_on_the_server` | H-07, H-08 | Pass |
 | AC-12 | FR-10, NFR-03 | Skip link, focus styles | `test_ac12_skip_link_is_first_focusable_and_target_exists`, `test_ac12_submit_button_keeps_focus_while_sending`, `test_nfr03_focus_style_and_reduced_motion` | H-11, H-12 | Pass |
 | AC-13 | NFR-03 | Layout function | `test_ac13_exactly_one_h1_and_heading_order`, `test_ac13_landmarks`, `test_ac13_images_have_alt_and_icons_are_hidden`, `test_ac13_form_controls_have_labels_and_aria_references_resolve`, `test_nfr03_language_switch_name_starts_with_visible_label`, `test_ac13_html_is_well_formed` | H-02 | Pass |
-| AC-14 | FR-08, NFR-04 | Privacy section, no third parties | `test_ac14_privacy_statement_on_each_contact_page`, `test_ac14_no_insecure_or_third_party_resources`, `test_ac14_no_inline_handlers_scripts_or_styles`, `test_ac14_no_cookies_analytics_or_remote_calls_in_code`, `test_ac14_no_private_identifiers_in_dist`, `test_ac14_no_private_identifiers_in_content_sources`, `test_ac14_address_hash_statement_matches_the_handler` | H-09, H-13 | Pass, with one host limitation (H-09) |
+| AC-14 | FR-08, NFR-04 | Privacy section, no third parties | `test_ac14_privacy_statement_on_each_contact_page`, `test_ac14_no_insecure_or_third_party_resources`, `test_ac14_no_inline_handlers_scripts_or_styles`, `test_ac14_no_cookies_analytics_or_remote_calls_in_code`, `test_ac14_no_private_identifiers_in_dist` (checks `src/`), `test_ac14_no_private_identifiers_in_content_sources`, `test_ac14_address_hash_statement_matches_the_handler` | H-09, H-13 | Pass, with one host limitation (H-09) |
+| AC-16 | FR-13 | `data-testid`, `data-section` in `build.py` | `test_ac16_language_buttons_have_test_ids_on_every_page`, `test_ac16_target_page_declares_its_language`, `test_ac16_every_section_marker_is_present_in_each_language` | T-20, T-22 | Pass |
 | AC-15 | FR-12 | `404.html`, `.htaccess` | `test_ac15_404_page_links_to_each_language_home`, `test_ac15_404_page_uses_root_relative_urls`, `test_ac15_htaccess_declares_404_document` | H-04 | Pass |
 
 Non-functional requirements without their own AC: NFR-05 (`test_nfr05_*`, nine tests, and H-07, H-08, H-14), NFR-06 (`test_nfr06_page_weight_under_budget`), NFR-07 (`test_nfr07_build_produces_expected_files`, `test_nfr05_generated_form_config`, `test_nfr05_config_string_escaping_round_trips`), NFR-08 (`test_nfr08_*`, four tests).
 
-## 2. Executed tests on the deployed site
+### Hosted checks (2026-11-27)
 
 | ID | Area | Steps | Expected | Actual | Result |
 |---|---|---|---|---|---|
@@ -48,7 +57,25 @@ Non-functional requirements without their own AC: NFR-05 (`test_nfr05_*`, nine t
 
 Fifteen hosted checks were executed in addition to the 60 automated tests.
 
-## 3. Defect log
+## Manual user testing
+
+**Done on 2026-12-06** on the live site by the author with one other person (a friend, called "Tester 1" here; no name is published), on the tester's own phone. The exact phone model and browser were not written down. The tester followed this script without help from the author:
+
+1. Open `https://merey.freedev.app`. Which language did you get? Is it clear whose site this is?
+2. Switch to Kazakh, then Russian, then English from the projects page. Did you stay on the same page each time?
+3. Find the school the author went to.
+4. Open the Telegram bot link. Did it open in a new tab?
+5. Send the contact form empty, then with a real message. Were the messages clear and in your language?
+6. Read the privacy section. Is anything unclear or worrying?
+7. Anything that looked broken, hard to read or hard to tap?
+
+| Date | Device and browser | Task | Observation | Defect raised | Correction |
+|---|---|---|---|---|---|
+| 2026-12-06 | Tester's own phone (model and browser not recorded) | Steps 1 to 7 above | All tasks completed; the tester reported nothing broken or unclear | none | none |
+
+Recorded as T-21 in `docs/tests.csv`. Limitation: only one tester and one device; the result is a smoke test, not a usability study.
+
+## Defects and corrections
 
 | ID | Found by | Defect | Correction | Verified by |
 |---|---|---|---|---|
@@ -67,35 +94,18 @@ Fifteen hosted checks were executed in addition to the 60 automated tests.
 | D-13 | Automated test | Compressed image bytes matched the e-mail pattern (false positive) | Images are checked for metadata instead of text patterns | `test_ac14_no_private_identifiers_in_dist` |
 | D-14 | Hosted check H-09 | Host sets a `__test` cookie although NFR-04 said "no cookies" | Cannot be removed on the free plan; NFR-04 and the privacy statement now disclose it | Privacy item 6 in all three languages |
 | D-15 | Author review of v0 | Home page looked plain; palette disliked; ornament unwanted | Landing page rebuilt twice; palette changed; ornament removed | Screenshots `v0-*` against `live-*` |
+| D-16 | Course submission guide (2026-12-06) | Pages had no `data-testid` language markers or `data-section` blocks, so the course's automated browser check could not find them | Markers added in `build.py` (FR-13, AC-16) | `test_ac16_*` (three tests), T-20, T-22 |
 
-## 4. Manual user testing with another person
-
-Status: **pending**. The session is run by the author with one other person ("Tester 1") on the live site, using the script below. Results are written into the table by the author; nothing is filled in before the session takes place.
-
-Script (about 10 minutes, on the tester's own phone and browser):
-
-1. Open `https://merey.freedev.app`. Which language did you get? Is it clear whose site this is?
-2. Switch to Kazakh, then Russian, then English from the projects page. Did you stay on the same page each time?
-3. Find the school the author went to. How many taps did it take?
-4. Open the Telegram bot link. Did it open in a new tab?
-5. Send the contact form empty, then with a real message. Were the messages clear and in your language?
-6. Read the privacy section. Is anything unclear or worrying?
-7. Anything that looked broken, hard to read or hard to tap?
-
-| Date | Device and browser | Task | Observation | Defect raised | Correction |
-|---|---|---|---|---|---|
-| | | | | | |
-
-## 5. Security and dependability review
+## HTTPS, input validation, secrets, authentication, failure handling, backup
 
 | Topic | Finding | Evidence |
 |---|---|---|
-| HTTPS | The free subdomain is served with a valid wildcard certificate; HTTP redirects to HTTPS. HSTS was considered and rejected (the certificate is controlled by the host). | H-14; `ai/evaluation.md`, rejected finding 12 |
+| HTTPS | The free subdomain is served with a valid wildcard certificate; HTTP redirects to HTTPS. HSTS was considered and rejected (the certificate is controlled by the host). | T-14 (H-14), `docs/evidence/hosted-checks-2026-12-06.txt`; `docs/05_ai_review.md`, R-10 |
 | Input validation | Validated twice: in the browser for convenience and in `contact.php` for safety (length, UTF-8, control and format characters, honeypot, origin, rate). Output is escaped. | H-05 to H-08; `test_nfr05_*` |
 | Secret handling | The project needs no secrets. The repository is scanned for token and key patterns by a test. The hosting password was generated by the host and never typed, stored or submitted by the project. | `test_nfr05_no_secrets_in_repository` |
-| Authentication | None, by design (DD-3). No private content exists. | `docs/03-design.md` |
-| Stored data | Messages and the rate file live in `data/`, closed by `.htaccess` and by a root rule for `.json` / `.jsonl`. | H-13 |
+| Authentication | None, by design (DD-3). No private content exists. | `docs/03_design.md` |
+| Stored data | Messages and the rate file live in `data/`, closed by `.htaccess` and by a root rule for `.json` / `.jsonl`. | T-13, `docs/evidence/hosted-checks-2026-12-06.txt` |
 | Graceful failure | A server or network failure shows a localised error with the GitHub link and keeps the typed text. Without JavaScript the navigation is fully expanded; the host itself, however, requires JavaScript once for its anti-bot check. | Local preview without PHP; D-14 |
 | Headers | `Content-Security-Policy: default-src 'self'`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`. | H-14 |
-| Backup of source files | Git history on GitHub (`merelymerey/personal-site`), tagged release, plus the local working copy. The hosted `data/` folder is not backed up and holds nothing that needs to be kept. | `docs/05-launch.md` |
-| Remaining risks | Shared free hosting can be slow or suspended; a determined spammer with many addresses can still fill the 1 MB message file; the Kazakh text needs a native review. | Section "Known limitations" in `docs/05-launch.md` |
+| Backup of source files | Git history on GitHub (`merelymerey/tsis01-24B030999`, earlier history also in `merelymerey/personal-site`), tagged release, plus the local working copy. The hosted `data/` folder is not backed up and holds nothing that needs to be kept. | `docs/06_deployment.md` |
+| Remaining risks | Shared free hosting can be slow or suspended; a determined spammer with many addresses can still fill the 1 MB message file; the Kazakh text has not been checked by a professional translator. | Section "Known limitations" in `docs/06_deployment.md` |
