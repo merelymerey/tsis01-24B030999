@@ -1,0 +1,18 @@
+%% Sitemap of https://merey.freedev.app (editable Mermaid source)
+flowchart TD
+    root["/ (language gateway)<br/>saved choice → browser language → English"]
+    root --> kk["/kk/"]
+    root --> ru["/ru/"]
+    root --> en["/en/"]
+    subgraph lang["each of /kk/, /ru/, /en/ (identical structure)"]
+        home["index.html · Home (landing)<br/>intro · projects · education · activities · plans · contact"]
+        edu["education.html<br/>education · subjects"]
+        proj["projects.html<br/>projects"]
+        act["activities.html<br/>activities · plans"]
+        con["contact.html<br/>contact · form · privacy"]
+        home --- edu & proj & act & con
+    end
+    kk & ru & en --> home
+    con -- "POST" --> php["/contact.php<br/>validates, stores in /data/ (closed)"]
+    nf["/404.html<br/>links to the three home pages"]
+    assets["/assets/ css · js · img"]

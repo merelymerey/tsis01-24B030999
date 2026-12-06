@@ -8,12 +8,12 @@ package "Repository (source)" {
   [content/en.json] as EN
   [content/shared.json] as SH
   [build.py\n(templates + renderer)] as BUILD
-  [src/assets\n(style.css, main.js, img)] as ASSETS
-  [src/contact.php\nsrc/.htaccess] as SRV
+  [site/assets\n(style.css, main.js, img)] as ASSETS
+  [site/contact.php\nsite/htaccess/] as SRV
   [tests/test_site.py] as TESTS
 }
 
-package "dist/ (generated)" {
+package "src/ (generated, uploaded to htdocs)" {
   [/kk/*.html] as DKK
   [/ru/*.html] as DRU
   [/en/*.html] as DEN
