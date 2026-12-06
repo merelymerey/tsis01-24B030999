@@ -73,7 +73,7 @@ Fifteen hosted checks were executed in addition to the 60 automated tests.
 |---|---|---|---|---|---|
 | 2026-12-06 | Tester's own phone (model and browser not recorded) | Steps 1 to 7 above | All tasks completed; the tester reported nothing broken or unclear | none | none |
 
-Recorded as T-21 in `docs/tests.csv`. Limitation: only one tester and one device; the result is a smoke test, not a usability study.
+Recorded as T-21 in `docs/tests.csv`. The tester's session itself was not filmed or screenshotted. As visual evidence of the same script, the author's agent walked through the seven steps on the live site at phone size (390 px) in Playwright and saved a screenshot per step (T-23, `docs/evidence/live-2026-12-06-01` to `-07`); these are automated screenshots, not the tester's. Limitation: only one tester and one device; the result is a smoke test, not a usability study.
 
 ## Defects and corrections
 
