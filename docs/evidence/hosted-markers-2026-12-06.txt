@@ -1,0 +1,34 @@
+Hosted marker check on https://merey.freedev.app, 2026-12-06 ~21:00 (UTC+5), after the FTP upload of src/ at v1.0.
+Playwright (Chromium) driven from Claude Code, browser cache disabled.
+
+root -> https://merey.freedev.app/ru/ html lang=ru
+kk/index.html 200 lang=kk testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+kk/education.html 200 lang=kk testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+kk/projects.html 200 lang=kk testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+kk/activities.html 200 lang=kk testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+kk/contact.html 200 lang=kk testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+ru/index.html 200 lang=ru testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+ru/education.html 200 lang=ru testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+ru/projects.html 200 lang=ru testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+ru/activities.html 200 lang=ru testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+ru/contact.html 200 lang=ru testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+en/index.html 200 lang=en testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+en/education.html 200 lang=en testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+en/projects.html 200 lang=en testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+en/activities.html 200 lang=en testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+en/contact.html 200 lang=en testids(kk,ru,en)=111 utf8=true viewport=true img-no-alt=0 img-broken=0 http-urls=0
+kk data-section blocks: activities,contact,education,intro,plans,privacy,projects,subjects
+ru data-section blocks: activities,contact,education,intro,plans,privacy,projects,subjects
+en data-section blocks: activities,contact,education,intro,plans,privacy,projects,subjects
+click lang-kk -> https://merey.freedev.app/kk/projects.html html lang=kk
+click lang-ru -> https://merey.freedev.app/ru/projects.html html lang=ru
+click lang-en -> https://merey.freedev.app/en/projects.html html lang=en
+375px: 15 of 15 pages without horizontal scrolling
+375px: click lang-kk on ru/projects -> https://merey.freedev.app/kk/projects.html html lang=kk
+/data/ 403 | /contact.config.php 403 | /no-such-page-xyz 404 | GET /contact.php 405
+
+Byte comparison of the 22 public files (HTML, CSS, JS, SVG, WebP) fetched over HTTPS against src/:
+21 identical (SHA-1). assets/img/kbtu.webp differs: the host stores a re-encoded WebP (124810 bytes instead
+of 100974, same 1200x675 size, no EXIF/XMP); the host re-encoded the image on every FTP upload.
+Upload notes: 4 files failed over FTPS with "451" and were left empty; they were re-uploaded over plain passive FTP;
+kbtu.webp had permissions 000 and had to be deleted before re-upload.

@@ -14,7 +14,6 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "When v1.0 was tagged the host still served the 2026-11-27 build: same visible content, but without the data-testid/data-section markers; src/ at v1.0 is the build to upload",
     "InfinityFree answers the first request of each visitor with a JavaScript anti-bot check that sets a __test cookie; clients without JavaScript cannot reach the site",
     "The free plan cannot send e-mail, so contact-form messages are stored in a closed file on the host and read through the File Manager",
     "Kazakh and Russian texts were drafted with AI assistance and checked by the author; no professional translator reviewed them",

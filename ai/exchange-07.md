@@ -50,7 +50,7 @@ All of it: the restructured repository, markers and tests, documents, CSV files,
 - The first marker tests used helper methods that the test harness does not have (`item.value`, `doc.iter()`); they failed and were corrected in the same step.
 - On the home page the projects band and the project list would both have carried `data-section="projects"`; the band marker was limited to education and activities.
 - PlantUML could not find Graphviz on this computer, and its first render replaced the component diagram with an error image; it was re-rendered with the built-in Smetana layout.
-- The author's first upload did not replace the files on the host (the live pages still had no markers), and the later attempts did not reach the host either before the tag; the author asked the agent to tag `v1.0` anyway, so the hosted marker check is recorded as not done.
+- The author's first upload did not replace the files on the host (the live pages still had no markers), because they were made in an InfinityFree login that does not own the site. The agent traced the creating account from the browser history; the author then gave the FTP password and the agent uploaded `src/` over FTP. Four files failed over FTPS (error 451) and were left empty on the host; they were re-uploaded over plain passive FTP and every public file was compared by SHA-1 over HTTPS.
 - Port 80 of the host could not be reached from this network, so the HTTP-to-HTTPS redirect was not re-tested; the 2026-11-27 result is used and this is stated.
 
 ## Changes made
@@ -59,4 +59,4 @@ See the commit history from "Restructure for the course template" to the `v1.0` 
 
 ## Verification sources
 
-`python3 -m unittest discover tests -v` (63 OK, `docs/evidence/unittest-local-2026-12-06.txt`); Playwright checks on `https://merey.freedev.app` (`docs/evidence/hosted-checks-2026-12-06.txt`); `openssl s_client` for the certificate; the submission guide's file list compared with the repository tree.
+`python3 -m unittest discover tests -v` (63 OK, `docs/evidence/unittest-local-2026-12-06.txt`); Playwright checks on `https://merey.freedev.app` (`docs/evidence/hosted-checks-2026-12-06.txt`, `docs/evidence/hosted-markers-2026-12-06.txt`); `openssl s_client` for the certificate; the submission guide's file list compared with the repository tree.
