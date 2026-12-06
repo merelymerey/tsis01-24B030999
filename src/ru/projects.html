@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проекты · Мерей Бахытжан</title>
+<meta name="description" content="Мерей Бахытжан, проекты: Telegram-бот для поиска вакансий, проверка доступности аудиторий кампуса и веб-приложение против прокрастинации.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="kk" href="https://merey.freedev.app/kk/projects.html">
+<link rel="alternate" hreflang="ru" href="https://merey.freedev.app/ru/projects.html">
+<link rel="alternate" hreflang="en" href="https://merey.freedev.app/en/projects.html">
+<link rel="alternate" hreflang="x-default" href="https://merey.freedev.app/en/projects.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/ru/">Мерей Бахытжан</a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path class="icon-open" d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="icon-close" d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Меню</span>
+</button>
+<nav id="site-nav" class="site-nav" aria-label="Основная навигация">
+<ul>
+<li><a href="/ru/">Главная</a></li>
+<li><a href="/ru/education.html">Образование</a></li>
+<li><a href="/ru/projects.html" aria-current="page">Проекты</a></li>
+<li><a href="/ru/activities.html">Активности</a></li>
+<li><a href="/ru/contact.html">Контакты</a></li>
+</ul>
+</nav>
+<nav class="lang-switch" aria-label="Язык">
+<ul>
+<li><a href="/kk/projects.html" lang="kk" hreflang="kk" data-lang="kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/projects.html" lang="ru" hreflang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/projects.html" lang="en" hreflang="en" data-lang="en">EN<span class="visually-hidden"> English</span></a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="container" tabindex="-1">
+<h1>Проекты</h1>
+<p class="lead">То, что уже сделано. Каждая ссылка ведёт на публичную страницу: работающего бота или репозиторий на GitHub.</p>
+<div class="projects">
+<article class="card project project-featured" aria-labelledby="project-jobfinder">
+<p class="badge">Главный проект</p>
+<span class="tile tile-jobfinder" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12,3 v3"/><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9,11 v2"/><path d="M15,11 v2"/></svg></span><h2 id="project-jobfinder">Merey Job Finder</h2>
+<p>Telegram-бот, который ищет вакансии на hh.kz по профилю пользователя: должность, навыки, город или удалённая работа, зарплата и опыт.</p>
+<ul>
+<li>На каждой карточке вакансии показывает процент совпадения по навыкам: какие у пользователя уже есть и какие стоит изучить.</li>
+<li>Хранит список избранных вакансий.</li>
+<li>Раз в день присылает подборку новых вакансий без повторов в то время, которое выбирает пользователь.</li>
+</ul>
+<p><a href="https://t.me/merey_jobfinder_bot" target="_blank" rel="noopener noreferrer">Открыть бота в Telegram<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a></p>
+</article>
+<article class="card project" aria-labelledby="project-smartcampus">
+<span class="tile tile-smartcampus" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4,21 V6 l8,-3 l8,3 v15"/><path d="M9,21 v-5 h6 v5"/><path d="M8,10 h2"/><path d="M14,10 h2"/></svg></span><h2 id="project-smartcampus">Smart Campus Room Availability Checker</h2>
+<p>Учебный проект, который проверяет, можно ли забронировать аудиторию кампуса на выбранное время: правило бронирования на Python и веб-прототип.</p>
+<p><a href="https://github.com/merelymerey/smart-campus-a3" target="_blank" rel="noopener noreferrer">Репозиторий Smart Campus на GitHub<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a></p>
+</article>
+<article class="card project" aria-labelledby="project-shag">
+<span class="tile tile-shag" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4,20 h4 v-4 h4 v-4 h4 V8 h4"/></svg></span><h2 id="project-shag">«Шаг»</h2>
+<p>Веб-приложение против прокрастинации: помогает начать задачу с одного маленького шага. Публичный репозиторий содержит очищенную копию, подготовленную для учебного задания по реестру рисков.</p>
+<p><a href="https://github.com/merelymerey/shag-a5" target="_blank" rel="noopener noreferrer">Репозиторий «Шаг» на GitHub<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a></p>
+</article>
+</div>
+<section aria-labelledby="tools-heading">
+<h2 id="tools-heading">Инструменты, с которыми работаю</h2>
+<p>Просто список, без оценок уровня.</p>
+<ul class="tags">
+<li>Python</li>
+<li>FastAPI</li>
+<li>Django</li>
+<li>PostgreSQL</li>
+<li>Docker</li>
+<li>Git</li>
+<li>REST API</li>
+<li>Telegram-боты</li>
+<li>API языковых моделей (LLM)</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© 2026 Мерей Бахытжан</p>
+<ul>
+<li><a href="https://github.com/merelymerey" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+<li><a href="/ru/contact.html#privacy">Конфиденциальность</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>

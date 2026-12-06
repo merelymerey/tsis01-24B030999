@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the trilingual static site into dist/.
+"""Build the trilingual static site into src/ (the files uploaded to htdocs).
 
 Standard library only. Usage: python3 build.py
 All visible text comes from content/<lang>.json; this file holds markup only.
-The site is built in a temporary directory that replaces dist/ only on success.
+The site is built in a temporary directory that replaces src/ only on success.
 """
 
 import json
@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
-SRC = ROOT / "src"
-DIST = ROOT / "dist"
+SRC = ROOT / "site"
+DIST = ROOT / "src"
 
 CSS_URL = "/assets/css/style.css"
 JS_URL = "/assets/js/main.js"
@@ -853,9 +853,9 @@ def build_into(out, shared, texts):
 def build():
     shared, texts = load_content()
 
-    # Build next to dist/ (same file system), then swap: a failed build leaves
-    # the previous dist/ untouched.
-    staging = Path(tempfile.mkdtemp(prefix=".dist-new-", dir=ROOT))
+    # Build next to src/ (same file system), then swap: a failed build leaves
+    # the previous src/ untouched.
+    staging = Path(tempfile.mkdtemp(prefix=".src-new-", dir=ROOT))
     previous = ROOT / (staging.name + ".old")
     try:
         count = build_into(staging, shared, texts)

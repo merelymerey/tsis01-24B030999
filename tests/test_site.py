@@ -1,11 +1,11 @@
-"""Automated checks on the built site (dist/).
+"""Automated checks on the built site (src/).
 
 Run from the repository root:
 
     python3 -m unittest discover tests -v
 
 Standard library only, no browser, no network. setUpModule builds the site
-once; every test then reads the files in dist/. Each test names the acceptance
+once; every test then reads the files in src/. Each test names the acceptance
 criterion (AC-xx) or non-functional requirement (NFR-xx) from
 docs/01-requirements.md that it verifies.
 """
@@ -19,9 +19,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
+DIST = ROOT / "src"
 CONTENT = ROOT / "content"
-SRC = ROOT / "src"
+SRC = ROOT / "site"
 
 BINARY_IMAGE_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
 PAGE_BUDGET_BYTES = 300_000  # NFR-06: under 300 KB per page (raised when the campus photo was added)
@@ -1119,7 +1119,7 @@ class TestContactForm(SiteTestCase):
         """NFR-05 / NFR-08 (R-03): contact.config.php is generated, complete for three languages and closed to the web."""
         path = DIST / CONFIG_NAME
         self.assertTrue(path.is_file(), "build.py must write the form configuration")
-        self.assertFalse((SRC / CONFIG_NAME).exists(), "the configuration is generated, not kept in src/")
+        self.assertFalse((SRC / CONFIG_NAME).exists(), "the configuration is generated, not kept in site/")
         source = path.read_text(encoding="utf-8")
         self.assertTrue(source.startswith("<?php\n"))
         self.assertNotIn("?>", source)
@@ -1561,7 +1561,7 @@ SECRET_PATTERNS = {
     ),
 }
 SECRET_FILE_NAMES = re.compile(r"(^\.env($|\.)|\.pem$|\.key$|\.p12$|\.pfx$|^id_rsa|credentials\.json$)")
-SCAN_EXCLUDED_DIRS = {".git", "dist", "__pycache__"}
+SCAN_EXCLUDED_DIRS = {".git", "__pycache__"}
 
 
 class TestSecurity(SiteTestCase):

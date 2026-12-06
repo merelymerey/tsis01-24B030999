@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Merey Bakhytzhan</title>
+<meta name="description" content="How to contact Merey Bakhytzhan: GitHub profile, a contact form and a short privacy statement.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="kk" href="https://merey.freedev.app/kk/contact.html">
+<link rel="alternate" hreflang="ru" href="https://merey.freedev.app/ru/contact.html">
+<link rel="alternate" hreflang="en" href="https://merey.freedev.app/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://merey.freedev.app/en/contact.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/en/">Merey Bakhytzhan</a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path class="icon-open" d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="icon-close" d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Menu</span>
+</button>
+<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+<ul>
+<li><a href="/en/">Home</a></li>
+<li><a href="/en/education.html">Education</a></li>
+<li><a href="/en/projects.html">Projects</a></li>
+<li><a href="/en/activities.html">Activities</a></li>
+<li><a href="/en/contact.html" aria-current="page">Contact</a></li>
+</ul>
+</nav>
+<nav class="lang-switch" aria-label="Language">
+<ul>
+<li><a href="/kk/contact.html" lang="kk" hreflang="kk" data-lang="kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/contact.html" lang="ru" hreflang="ru" data-lang="ru">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/contact.html" lang="en" hreflang="en" data-lang="en" aria-current="true">EN<span class="visually-hidden"> English</span></a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="container" tabindex="-1">
+<h1>Contact</h1>
+<p class="lead">Write through the form below or find me on GitHub.</p>
+<section aria-labelledby="links-heading">
+<h2 id="links-heading">Links</h2>
+<ul class="link-list">
+<li><a href="https://github.com/merelymerey" target="_blank" rel="noopener noreferrer">GitHub: merelymerey<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><span class="link-note">Code of my course and personal projects.</span></li>
+<li><a href="https://t.me/merey_jobfinder_bot" target="_blank" rel="noopener noreferrer">Merey Job Finder in Telegram<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a><span class="link-note">My vacancy-search bot. It is a project demo, not a personal chat.</span></li>
+</ul>
+</section>
+<section aria-labelledby="form-heading">
+<h2 id="form-heading">Send a message</h2>
+<form class="contact-form" action="/contact.php" method="post" accept-charset="utf-8" data-contact
+ data-msg-sending="Sending…"
+ data-msg-success="Thank you, your message has been saved. I will read it soon."
+ data-msg-error="The message could not be sent and was not saved. Please try again later or reach me through GitHub:"
+ data-msg-rate="Too many messages in a short time. Please wait half a minute and try again."
+ data-msg-field="The server did not accept this field. Please check it and try again."
+ data-alt-url="https://github.com/merelymerey"
+ data-alt-label="GitHub: merelymerey"
+ data-alt-note="(opens in a new tab)">
+<p class="form-note">Fields marked with * are required.</p>
+<input type="hidden" name="lang" value="en">
+<div class="hp" aria-hidden="true">
+<label for="hp_field">Leave this field empty</label>
+<input type="text" id="hp_field" name="hp_field" tabindex="-1" autocomplete="off">
+</div>
+<div class="field">
+<label for="name">Your name <span class="required" aria-hidden="true">*</span></label>
+<input type="text" id="name" name="name" required minlength="2" maxlength="80" autocomplete="name"
+ aria-describedby="name-hint name-error" data-validate
+ data-msg-required="Please enter your name." data-msg-short="The name must be at least 2 characters long." data-msg-long="The name must be no longer than 80 characters.">
+<p class="hint" id="name-hint">From 2 to 80 characters.</p>
+<p class="field-error" id="name-error" hidden></p>
+</div>
+<div class="field">
+<label for="contact">How to reply (optional)</label>
+<input type="text" id="contact" name="contact" maxlength="120" autocomplete="off"
+ aria-describedby="contact-hint contact-error" data-validate
+ data-msg-long="The reply contact must be no longer than 120 characters.">
+<p class="hint" id="contact-hint">An e-mail address or a messenger username, up to 120 characters. Leave it empty if no answer is needed.</p>
+<p class="field-error" id="contact-error" hidden></p>
+</div>
+<div class="field">
+<label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+<textarea id="message" name="message" rows="7" required minlength="10" maxlength="2000"
+ aria-describedby="message-hint message-error" data-validate
+ data-msg-required="Please write a message." data-msg-short="The message must be at least 10 characters long." data-msg-long="The message must be no longer than 2000 characters."></textarea>
+<p class="hint" id="message-hint">From 10 to 2000 characters.</p>
+<p class="field-error" id="message-error" hidden></p>
+</div>
+<button type="submit" class="button">Send message</button>
+<div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<section id="privacy" class="card privacy" aria-labelledby="privacy-heading">
+<h2 id="privacy-heading">Privacy</h2>
+<ul>
+<li>The form collects only what you type: your name, an optional reply contact and your message. The page language and the time of sending are saved together with them.</li>
+<li>I use this only to read your message and to reply. It is not passed to anyone else and is not used for advertising.</li>
+<li>Messages are kept in a file on the hosting that cannot be opened from the web, and I delete them after replying. To have a message removed sooner, ask through the same form.</li>
+<li>To limit spam, the server keeps a salted hash of the sender&#x27;s network address. The hash is used for 30 seconds and is deleted or replaced when the next request reaches the form after that, so when nobody visits it stays in the file longer. The address itself is never stored.</li>
+<li>The code of this site sets no cookies, has no analytics and loads nothing from third parties. The language choice is remembered only in your own browser and is not sent to the server.</li>
+<li>The hosting provider (InfinityFree) sets one technical cookie named __test to check that your browser runs JavaScript. It is set by the host, not by this site, and I do not use it.</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© 2026 Merey Bakhytzhan</p>
+<ul>
+<li><a href="https://github.com/merelymerey" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+<li><a href="/en/contact.html#privacy">Privacy</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>

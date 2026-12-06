@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты · Мерей Бахытжан</title>
+<meta name="description" content="Мерей Бахытжан, контакты: профиль на GitHub, форма обратной связи и краткое заявление о конфиденциальности.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="kk" href="https://merey.freedev.app/kk/contact.html">
+<link rel="alternate" hreflang="ru" href="https://merey.freedev.app/ru/contact.html">
+<link rel="alternate" hreflang="en" href="https://merey.freedev.app/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://merey.freedev.app/en/contact.html">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="/ru/">Мерей Бахытжан</a>
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="16" height="16"><path class="icon-open" d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="icon-close" d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Меню</span>
+</button>
+<nav id="site-nav" class="site-nav" aria-label="Основная навигация">
+<ul>
+<li><a href="/ru/">Главная</a></li>
+<li><a href="/ru/education.html">Образование</a></li>
+<li><a href="/ru/projects.html">Проекты</a></li>
+<li><a href="/ru/activities.html">Активности</a></li>
+<li><a href="/ru/contact.html" aria-current="page">Контакты</a></li>
+</ul>
+</nav>
+<nav class="lang-switch" aria-label="Язык">
+<ul>
+<li><a href="/kk/contact.html" lang="kk" hreflang="kk" data-lang="kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/contact.html" lang="ru" hreflang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/contact.html" lang="en" hreflang="en" data-lang="en">EN<span class="visually-hidden"> English</span></a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="container" tabindex="-1">
+<h1>Контакты</h1>
+<p class="lead">Напишите через форму ниже или найдите меня на GitHub.</p>
+<section aria-labelledby="links-heading">
+<h2 id="links-heading">Ссылки</h2>
+<ul class="link-list">
+<li><a href="https://github.com/merelymerey" target="_blank" rel="noopener noreferrer">GitHub: merelymerey<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a><span class="link-note">Код моих учебных и личных проектов.</span></li>
+<li><a href="https://t.me/merey_jobfinder_bot" target="_blank" rel="noopener noreferrer">Merey Job Finder в Telegram<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a><span class="link-note">Мой бот для поиска вакансий. Это демонстрация проекта, а не личный чат.</span></li>
+</ul>
+</section>
+<section aria-labelledby="form-heading">
+<h2 id="form-heading">Отправить сообщение</h2>
+<form class="contact-form" action="/contact.php" method="post" accept-charset="utf-8" data-contact
+ data-msg-sending="Отправка…"
+ data-msg-success="Спасибо, сообщение сохранено. Скоро его прочитаю."
+ data-msg-error="Сообщение не удалось отправить, оно не сохранено. Попробуйте позже или напишите мне через GitHub:"
+ data-msg-rate="Слишком много сообщений за короткое время. Подождите полминуты и попробуйте снова."
+ data-msg-field="Сервер не принял это поле. Проверьте его и попробуйте снова."
+ data-alt-url="https://github.com/merelymerey"
+ data-alt-label="GitHub: merelymerey"
+ data-alt-note="(откроется в новой вкладке)">
+<p class="form-note">Поля, отмеченные *, обязательны.</p>
+<input type="hidden" name="lang" value="ru">
+<div class="hp" aria-hidden="true">
+<label for="hp_field">Оставьте это поле пустым</label>
+<input type="text" id="hp_field" name="hp_field" tabindex="-1" autocomplete="off">
+</div>
+<div class="field">
+<label for="name">Ваше имя <span class="required" aria-hidden="true">*</span></label>
+<input type="text" id="name" name="name" required minlength="2" maxlength="80" autocomplete="name"
+ aria-describedby="name-hint name-error" data-validate
+ data-msg-required="Укажите ваше имя." data-msg-short="Имя должно быть не короче 2 символов." data-msg-long="Имя должно быть не длиннее 80 символов.">
+<p class="hint" id="name-hint">От 2 до 80 символов.</p>
+<p class="field-error" id="name-error" hidden></p>
+</div>
+<div class="field">
+<label for="contact">Как вам ответить (необязательно)</label>
+<input type="text" id="contact" name="contact" maxlength="120" autocomplete="off"
+ aria-describedby="contact-hint contact-error" data-validate
+ data-msg-long="Контакт для ответа должен быть не длиннее 120 символов.">
+<p class="hint" id="contact-hint">Адрес электронной почты или имя в мессенджере, до 120 символов. Оставьте пустым, если ответ не нужен.</p>
+<p class="field-error" id="contact-error" hidden></p>
+</div>
+<div class="field">
+<label for="message">Сообщение <span class="required" aria-hidden="true">*</span></label>
+<textarea id="message" name="message" rows="7" required minlength="10" maxlength="2000"
+ aria-describedby="message-hint message-error" data-validate
+ data-msg-required="Напишите сообщение." data-msg-short="Сообщение должно быть не короче 10 символов." data-msg-long="Сообщение должно быть не длиннее 2000 символов."></textarea>
+<p class="hint" id="message-hint">От 10 до 2000 символов.</p>
+<p class="field-error" id="message-error" hidden></p>
+</div>
+<button type="submit" class="button">Отправить сообщение</button>
+<div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<section id="privacy" class="card privacy" aria-labelledby="privacy-heading">
+<h2 id="privacy-heading">Конфиденциальность</h2>
+<ul>
+<li>Форма собирает только то, что вы вводите: имя, необязательный контакт для ответа и сообщение. Вместе с ними сохраняются язык страницы и время отправки.</li>
+<li>Эти данные нужны мне только для того, чтобы прочитать сообщение и ответить. Они никому не передаются и не используются для рекламы.</li>
+<li>Сообщения хранятся в файле на хостинге, который нельзя открыть из интернета, и удаляются мной после ответа. Чтобы сообщение удалили раньше, попросите об этом через ту же форму.</li>
+<li>Для защиты от спама сервер хранит хеш сетевого адреса отправителя с солью. Хеш используется 30 секунд и удаляется или заменяется, когда после этого к форме приходит следующий запрос, поэтому при отсутствии посетителей он остаётся в файле дольше. Сам адрес никогда не сохраняется.</li>
+<li>Код этого сайта не ставит cookie, не использует аналитику и ничего не загружает со сторонних серверов. Выбор языка запоминается только в вашем браузере и не отправляется на сервер.</li>
+<li>Хостинг-провайдер (InfinityFree) ставит одну техническую cookie с именем __test, чтобы проверить, что браузер выполняет JavaScript. Её ставит хостинг, а не этот сайт, и я её не использую.</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-inner">
+<p>© 2026 Мерей Бахытжан</p>
+<ul>
+<li><a href="https://github.com/merelymerey" target="_blank" rel="noopener noreferrer">GitHub<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a></li>
+<li><a href="/ru/contact.html#privacy">Конфиденциальность</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
