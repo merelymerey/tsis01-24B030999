@@ -1,0 +1,5 @@
+Repository: https://github.com/merelymerey/tsis01-24B030999
+Release tag: v1.0 (git rev-parse v1.0 gives the graded commit)
+Vibe platform project: Claude Code (Anthropic) is a terminal coding agent with no hosted project page; the repository above is the project record, and every exact prompt and complete response is in ai/exchange-01.md ... ai/exchange-07.md (also 03_AI_Evidence.pdf).
+Earlier working repository with the same history up to 2026-11-27: https://github.com/merelymerey/personal-site
+Contents: complete source (content/, build.py, site/, src/), README.md, AGENTS.md, LICENSES.md, LICENSE, diagram sources (docs/diagrams/*.puml, *.mmd), tests (tests/test_site.py).
