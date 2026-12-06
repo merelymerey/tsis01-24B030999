@@ -1,6 +1,6 @@
 # T6. Testing, security and quality
 
-All tests are listed in `docs/tests.csv` (T-01 to T-22; every acceptance criterion appears at least once). IDs H-01 to H-15 below are the original names of the hosted checks T-01 to T-15.
+All tests are listed in `docs/tests.csv` (T-01 to T-21 and T-23; every acceptance criterion appears at least once). IDs H-01 to H-15 below are the original names of the hosted checks T-01 to T-15.
 
 ## Automated checks
 
@@ -8,7 +8,7 @@ All tests are listed in `docs/tests.csv` (T-01 to T-22; every acceptance criteri
 - Result on 2026-12-06: **63 tests, all passing**; log in `docs/evidence/unittest-local-2026-12-06.txt` (60 tests on 2026-11-27: `docs/evidence/unittest-local-2026-11-27.txt`).
 - What they cover: build output, navigation and internal links, three-language parity and `lang` / title / description, education and project content, external-link safety, responsive CSS rules, contact form markup and limits shared by page / script / server, accessibility structure, privacy (no e-mail, phone, student ID, EXIF), 404 page, security rules (`.htaccess`, `contact.php` validation, secret scan of the whole repository), page weight, and the course markers (AC-16).
 - The suite was mutation-checked when it was written: 14 deliberate faults were each caught (`ai/exchange-03.md`).
-- Browser checks on the hosted site were run with Chrome / Playwright: `docs/evidence/hosted-responsive-2026-11-27.txt`, `docs/evidence/hosted-checks-2026-12-06.txt`, `docs/evidence/hosted-markers-2026-12-06.txt`.
+- Browser checks on the hosted site were run with Chrome / Playwright: `docs/evidence/hosted-responsive-2026-11-27.txt`, `docs/evidence/hosted-checks-2026-12-06.txt`.
 
 ### Requirements traceability
 
@@ -30,7 +30,7 @@ Every acceptance criterion maps to at least one automated test and, where behavi
 | AC-12 | FR-10, NFR-03 | Skip link, focus styles | `test_ac12_skip_link_is_first_focusable_and_target_exists`, `test_ac12_submit_button_keeps_focus_while_sending`, `test_nfr03_focus_style_and_reduced_motion` | H-11, H-12 | Pass |
 | AC-13 | NFR-03 | Layout function | `test_ac13_exactly_one_h1_and_heading_order`, `test_ac13_landmarks`, `test_ac13_images_have_alt_and_icons_are_hidden`, `test_ac13_form_controls_have_labels_and_aria_references_resolve`, `test_nfr03_language_switch_name_starts_with_visible_label`, `test_ac13_html_is_well_formed` | H-02 | Pass |
 | AC-14 | FR-08, NFR-04 | Privacy section, no third parties | `test_ac14_privacy_statement_on_each_contact_page`, `test_ac14_no_insecure_or_third_party_resources`, `test_ac14_no_inline_handlers_scripts_or_styles`, `test_ac14_no_cookies_analytics_or_remote_calls_in_code`, `test_ac14_no_private_identifiers_in_dist` (checks `src/`), `test_ac14_no_private_identifiers_in_content_sources`, `test_ac14_address_hash_statement_matches_the_handler` | H-09, H-13 | Pass, with one host limitation (H-09) |
-| AC-16 | FR-13 | `data-testid`, `data-section` in `build.py` | `test_ac16_language_buttons_have_test_ids_on_every_page`, `test_ac16_target_page_declares_its_language`, `test_ac16_every_section_marker_is_present_in_each_language` | T-20, T-22 | Pass |
+| AC-16 | FR-13 | `data-testid`, `data-section` in `build.py` | `test_ac16_language_buttons_have_test_ids_on_every_page`, `test_ac16_target_page_declares_its_language`, `test_ac16_every_section_marker_is_present_in_each_language` | T-20 | Pass locally; not yet on the host (see `docs/06_deployment.md`) |
 | AC-15 | FR-12 | `404.html`, `.htaccess` | `test_ac15_404_page_links_to_each_language_home`, `test_ac15_404_page_uses_root_relative_urls`, `test_ac15_htaccess_declares_404_document` | H-04 | Pass |
 
 Non-functional requirements without their own AC: NFR-05 (`test_nfr05_*`, nine tests, and H-07, H-08, H-14), NFR-06 (`test_nfr06_page_weight_under_budget`), NFR-07 (`test_nfr07_build_produces_expected_files`, `test_nfr05_generated_form_config`, `test_nfr05_config_string_escaping_round_trips`), NFR-08 (`test_nfr08_*`, four tests).
@@ -94,7 +94,7 @@ Recorded as T-21 in `docs/tests.csv`. The tester's session itself was not filmed
 | D-13 | Automated test | Compressed image bytes matched the e-mail pattern (false positive) | Images are checked for metadata instead of text patterns | `test_ac14_no_private_identifiers_in_dist` |
 | D-14 | Hosted check H-09 | Host sets a `__test` cookie although NFR-04 said "no cookies" | Cannot be removed on the free plan; NFR-04 and the privacy statement now disclose it | Privacy item 6 in all three languages |
 | D-15 | Author review of v0 | Home page looked plain; palette disliked; ornament unwanted | Landing page rebuilt twice; palette changed; ornament removed | Screenshots `v0-*` against `live-*` |
-| D-16 | Course submission guide (2026-12-06) | Pages had no `data-testid` language markers or `data-section` blocks, so the course's automated browser check could not find them | Markers added in `build.py` (FR-13, AC-16) | `test_ac16_*` (three tests), T-20, T-22 |
+| D-16 | Course submission guide (2026-12-06) | Pages had no `data-testid` language markers or `data-section` blocks, so the course's automated browser check could not find them | Markers added in `build.py` (FR-13, AC-16) | `test_ac16_*` (three tests), T-20; hosted check pending the upload |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

@@ -2,6 +2,7 @@ URL: https://merey.freedev.app
 Commit: v1.0 (full 40-character SHA: git rev-parse v1.0 in https://github.com/merelymerey/tsis01-24B030999; also given in the submission form)
 Test credentials: not required (the site has no login)
 Known limitations:
+- When v1.0 was tagged, the upload of this build had not reached the host: https://merey.freedev.app still served the 2026-11-27 build (same visible content, without the data-testid/data-section markers). src/ at v1.0 is the build to upload.
 - InfinityFree answers the first request of each visitor with a JavaScript anti-bot check that sets a __test cookie; clients without JavaScript cannot reach the site. Disclosed in the privacy statement.
 - The free plan cannot send e-mail: contact-form messages are stored in a closed file on the host (1 MB cap) and read through the File Manager.
 - Kazakh and Russian texts were drafted with AI assistance and checked by the author; no professional translator reviewed them.
