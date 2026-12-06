@@ -302,6 +302,10 @@ def head_assets():
 """
 
 
+# Content-block markers read by the course's automated browser check.
+SECTION_MARKERS = ("intro", "education", "subjects", "activities", "projects", "plans", "contact", "privacy")
+
+
 # ---------------------------------------------------------------- layout
 
 def layout(shared, texts, lang, page_id, body):
@@ -333,7 +337,7 @@ def layout(shared, texts, lang, page_id, body):
         current = ' aria-current="true"' if l["code"] == lang else ""
         lang_items += (
             f'<li><a href="{e(page_url(shared, l["code"], page_id))}" lang="{e(l["code"])}" '
-            f'hreflang="{e(l["code"])}" data-lang="{e(l["code"])}"{current}>'
+            f'hreflang="{e(l["code"])}" data-lang="{e(l["code"])}" data-testid="lang-{e(l["code"])}"{current}>'
             f'{e(l["label"])}<span class="visually-hidden"> {e(l["name"])}</span></a></li>\n'
         )
 
@@ -436,14 +440,15 @@ def project_cards(shared, t, level):
 {features}<p>{external_link(t, project["url"], text["link"])}</p>
 </article>
 """
-    return f'<div class="projects">\n{items}</div>\n'
+    return f'<div class="projects" data-section="projects">\n{items}</div>\n'
 
 
 def activity_cards(t, level, grid):
     ac = t["activities"]
     sections = ""
     for key in ("interests", "achievements", "extracurricular", "plans"):
-        sections += f"""<section class="card" aria-labelledby="{key}-heading">
+        marker = ' data-section="plans"' if key == "plans" else ""
+        sections += f"""<section class="card"{marker} aria-labelledby="{key}-heading">
 {icon_tile(key)}<h{level} id="{key}-heading">{e(ac[key]["heading"])}</h{level}>
 <p>{e(ac[key]["text"])}</p>
 </section>
@@ -453,7 +458,8 @@ def activity_cards(t, level, grid):
 
 def band(band_id, heading, lead, body, more="", tint=False):
     """One full-width section of the landing page."""
-    return f"""<section class="band{' band-tint' if tint else ''}" aria-labelledby="{band_id}-band">
+    marker = f' data-section="{band_id}"' if band_id in ("education", "activities") else ""
+    return f"""<section class="band{' band-tint' if tint else ''}"{marker} aria-labelledby="{band_id}-band">
 <div class="container" data-reveal>
 <h2 id="{band_id}-band">{e(heading)}</h2>
 <p class="lead">{e(lead)}</p>
@@ -480,7 +486,7 @@ def render_home(shared, t, lang):
     segments = "".join(
         f'<span{" class=\"on\"" if index < round(match / 10) else ""}></span>' for index in range(10)
     )
-    hero = f"""<section class="band band-hero">
+    hero = f"""<section class="band band-hero" data-section="intro">
 <span class="hero-glow hero-glow-a" aria-hidden="true"></span>
 <span class="hero-glow hero-glow-b" aria-hidden="true"></span>
 <div class="container hero-grid">
@@ -532,7 +538,7 @@ def render_home(shared, t, lang):
         for item in h["faq"]["items"]
     )
     contact = t["contact"]
-    cta = f"""<section class="band band-cta" aria-labelledby="contact-band">
+    cta = f"""<section class="band band-cta" data-section="contact" aria-labelledby="contact-band">
 <span class="hero-glow hero-glow-a" aria-hidden="true"></span>
 <div class="container" data-reveal>
 <h2 id="contact-band">{e(contact["form"]["heading"])}</h2>
@@ -576,9 +582,9 @@ def render_education(shared, t):
 """
     return f"""<h1>{e(ed["heading"])}</h1>
 <p class="lead">{e(ed["lead"])}</p>
-<div class="edu-split">
+<div class="edu-split" data-section="education">
 {campus_photo(shared, t)}{education_timeline(t, 2)}</div>
-<section aria-labelledby="portfolio-heading">
+<section data-section="subjects" aria-labelledby="portfolio-heading">
 <h2 id="portfolio-heading">{e(portfolio["heading"])}</h2>
 <p>{e(portfolio["intro"])}</p>
 <ul class="subjects">
@@ -605,7 +611,9 @@ def render_activities(t):
     ac = t["activities"]
     return f"""<h1>{e(ac["heading"])}</h1>
 <p class="lead">{e(ac["lead"])}</p>
-{activity_cards(t, 2, "cards-two")}"""
+<div data-section="activities">
+{activity_cards(t, 2, "cards-two")}</div>
+"""
 
 
 def render_contact(shared, t, lang):
@@ -615,7 +623,7 @@ def render_contact(shared, t, lang):
     star = f'<span class="required" aria-hidden="true">{e(limits["required_marker"])}</span>'
     return f"""<h1>{e(c["heading"])}</h1>
 <p class="lead">{e(c["lead"])}</p>
-<section aria-labelledby="links-heading">
+<section data-section="contact" aria-labelledby="links-heading">
 <h2 id="links-heading">{e(links["heading"])}</h2>
 <ul class="link-list">
 <li>{external_link(t, shared["links"]["github"], links["github_label"])}<span class="link-note">{e(links["github_text"])}</span></li>
@@ -667,7 +675,7 @@ def render_contact(shared, t, lang):
 <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
 </form>
 </section>
-<section id="privacy" class="card privacy" aria-labelledby="privacy-heading">
+<section id="privacy" class="card privacy" data-section="privacy" aria-labelledby="privacy-heading">
 <h2 id="privacy-heading">{e(c["privacy"]["heading"])}</h2>
 <ul>
 {privacy}</ul>
@@ -702,7 +710,7 @@ def render_gateway(shared, texts):
         choices += (
             f'<li lang="{e(code)}"><span class="choice-label">{e(texts[code]["gateway"]["choose"])}</span> '
             f'<a class="button button-secondary" href="{e(page_url(shared, code, "home"))}" '
-            f'hreflang="{e(code)}" data-lang="{e(code)}">{e(l["name"])}</a></li>\n'
+            f'hreflang="{e(code)}" data-lang="{e(code)}" data-testid="lang-{e(code)}">{e(l["name"])}</a></li>\n'
         )
         noscript += f'<p lang="{e(code)}">{e(texts[code]["gateway"]["noscript"])}</p>\n'
     alternates = "".join(

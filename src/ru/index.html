@@ -33,15 +33,15 @@
 </nav>
 <nav class="lang-switch" aria-label="Язык">
 <ul>
-<li><a href="/kk/" lang="kk" hreflang="kk" data-lang="kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
-<li><a href="/ru/" lang="ru" hreflang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> Русский</span></a></li>
-<li><a href="/en/" lang="en" hreflang="en" data-lang="en">EN<span class="visually-hidden"> English</span></a></li>
+<li><a href="/kk/" lang="kk" hreflang="kk" data-lang="kk" data-testid="lang-kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/" lang="ru" hreflang="ru" data-lang="ru" data-testid="lang-ru" aria-current="true">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/" lang="en" hreflang="en" data-lang="en" data-testid="lang-en">EN<span class="visually-hidden"> English</span></a></li>
 </ul>
 </nav>
 </div>
 </header>
 <main id="main" class="landing" tabindex="-1">
-<section class="band band-hero">
+<section class="band band-hero" data-section="intro">
 <span class="hero-glow hero-glow-a" aria-hidden="true"></span>
 <span class="hero-glow hero-glow-b" aria-hidden="true"></span>
 <div class="container hero-grid">
@@ -88,7 +88,7 @@
 <div class="container" data-reveal>
 <h2 id="projects-band">Проекты</h2>
 <p class="lead">Telegram-бот, учебный проект и веб-приложение со ссылками.</p>
-<div class="projects">
+<div class="projects" data-section="projects">
 <article class="card project project-featured" aria-labelledby="project-jobfinder">
 <p class="badge">Главный проект</p>
 <span class="tile tile-jobfinder" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12,3 v3"/><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M9,11 v2"/><path d="M15,11 v2"/></svg></span><h3 id="project-jobfinder">Merey Job Finder</h3>
@@ -114,7 +114,7 @@
 <p class="band-more"><a class="button button-secondary" href="/ru/projects.html">Проекты<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M3,8 h10 M9,4 l4,4 l-4,4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 </section>
-<section class="band band-tint" aria-labelledby="education-band">
+<section class="band band-tint" data-section="education" aria-labelledby="education-band">
 <div class="container" data-reveal>
 <h2 id="education-band">Образование</h2>
 <p class="lead">Университет, школа и предметы этого семестра.</p>
@@ -146,7 +146,7 @@
 <p class="band-more"><a class="button button-secondary" href="/ru/education.html">Образование<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M3,8 h10 M9,4 l4,4 l-4,4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div>
 </section>
-<section class="band" aria-labelledby="activities-band">
+<section class="band" data-section="activities" aria-labelledby="activities-band">
 <div class="container" data-reveal>
 <h2 id="activities-band">Активности и планы</h2>
 <p class="lead">Интересы, достижения, волонтёрство и планы.</p>
@@ -163,7 +163,7 @@
 <span class="tile tile-extracurricular" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12,20 c-4,-2.6 -7,-5.6 -7,-9.4 c0,-3.6 4.6,-4.8 7,-1.6 c2.4,-3.2 7,-2 7,1.6 c0,3.8 -3,6.8 -7,9.4 z"/></svg></span><h3 id="extracurricular-heading">Внеучебная деятельность</h3>
 <p>Волонтёрство в КБТУ на первом курсе.</p>
 </section>
-<section class="card" aria-labelledby="plans-heading">
+<section class="card" data-section="plans" aria-labelledby="plans-heading">
 <span class="tile tile-plans" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5,21 V4"/><path d="M5,4 h11 l-2,4 l2,4 H5"/></svg></span><h3 id="plans-heading">Планы на будущее</h3>
 <p>Планирую подать документы на университетскую программу по другой специальности и продолжать делать практические программные проекты.</p>
 </section>
@@ -195,7 +195,7 @@
 </div>
 </div>
 </section>
-<section class="band band-cta" aria-labelledby="contact-band">
+<section class="band band-cta" data-section="contact" aria-labelledby="contact-band">
 <span class="hero-glow hero-glow-a" aria-hidden="true"></span>
 <div class="container" data-reveal>
 <h2 id="contact-band">Отправить сообщение</h2>

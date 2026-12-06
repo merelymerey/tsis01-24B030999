@@ -671,6 +671,41 @@ class TestInternationalisation(SiteTestCase):
 
 # --------------------------------------------------------------- AC-04, AC-05
 
+class TestCourseMarkers(SiteTestCase):
+    """Markers required by the course's automated browser check (submission guide)."""
+
+    SECTIONS = ("intro", "education", "subjects", "activities", "projects", "plans", "contact", "privacy")
+
+    def test_ac01_language_buttons_have_test_ids_on_every_page(self):
+        """AC-01 (FR-02): every language page has lang-kk, lang-ru and lang-en controls to the same page."""
+        for item in self.each_page():
+            lang, pid, file_name, path, doc = item
+            with self.subTest(page=item.label):
+                for code in LANGS:
+                    nodes = [n for n in doc.root.iter() if n.attrs.get("data-testid") == f"lang-{code}"]
+                    self.assertEqual(len(nodes), 1, f"lang-{code}")
+                    target, _ = resolve(nodes[0].attrs["href"], path)
+                    self.assertEqual(target, DIST / code / file_name)
+
+    def test_ac01_target_page_declares_its_language(self):
+        """AC-01: the page each switch opens declares that language in <html lang>."""
+        for item in self.each_page():
+            lang, _, _, _, doc = item
+            with self.subTest(page=item.label):
+                self.assertEqual(doc.find("html").attrs.get("lang"), lang)
+
+    def test_fr01_every_section_marker_is_present_in_each_language(self):
+        """FR-01..FR-07: all eight data-section blocks exist in every language."""
+        for code in LANGS:
+            found = set()
+            for item in self.each_page():
+                lang, _, _, _, doc = item
+                if lang == code:
+                    found |= {n.attrs.get("data-section") for n in doc.root.iter()}
+            with self.subTest(lang=code):
+                self.assertEqual(sorted(set(self.SECTIONS) - found), [])
+
+
 class TestEducation(SiteTestCase):
     def test_ac04_education_shows_university_major_year_and_school(self):
         """AC-04 (FR-02): the education page shows KBTU, the major, the year and the previous school."""

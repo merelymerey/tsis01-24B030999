@@ -33,9 +33,9 @@
 </nav>
 <nav class="lang-switch" aria-label="Тіл">
 <ul>
-<li><a href="/kk/contact.html" lang="kk" hreflang="kk" data-lang="kk" aria-current="true">KK<span class="visually-hidden"> Қазақша</span></a></li>
-<li><a href="/ru/contact.html" lang="ru" hreflang="ru" data-lang="ru">RU<span class="visually-hidden"> Русский</span></a></li>
-<li><a href="/en/contact.html" lang="en" hreflang="en" data-lang="en">EN<span class="visually-hidden"> English</span></a></li>
+<li><a href="/kk/contact.html" lang="kk" hreflang="kk" data-lang="kk" data-testid="lang-kk" aria-current="true">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/contact.html" lang="ru" hreflang="ru" data-lang="ru" data-testid="lang-ru">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/contact.html" lang="en" hreflang="en" data-lang="en" data-testid="lang-en">EN<span class="visually-hidden"> English</span></a></li>
 </ul>
 </nav>
 </div>
@@ -43,7 +43,7 @@
 <main id="main" class="container" tabindex="-1">
 <h1>Байланыс</h1>
 <p class="lead">Төмендегі форма арқылы жазыңыз немесе мені GitHub-тан табыңыз.</p>
-<section aria-labelledby="links-heading">
+<section data-section="contact" aria-labelledby="links-heading">
 <h2 id="links-heading">Сілтемелер</h2>
 <ul class="link-list">
 <li><a href="https://github.com/merelymerey" target="_blank" rel="noopener noreferrer">GitHub: merelymerey<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (жаңа қойындыда ашылады)</span></a><span class="link-note">Оқу және жеке жобаларымның коды.</span></li>
@@ -95,7 +95,7 @@
 <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
 </form>
 </section>
-<section id="privacy" class="card privacy" aria-labelledby="privacy-heading">
+<section id="privacy" class="card privacy" data-section="privacy" aria-labelledby="privacy-heading">
 <h2 id="privacy-heading">Құпиялылық</h2>
 <ul>
 <li>Форма тек сіз енгізген деректерді жинайды: атыңыз, жауап беруге арналған байланыс (міндетті емес) және хабарлама. Олармен бірге беттің тілі мен жіберілген уақыт сақталады.</li>

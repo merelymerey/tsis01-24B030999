@@ -33,9 +33,9 @@
 </nav>
 <nav class="lang-switch" aria-label="Language">
 <ul>
-<li><a href="/kk/activities.html" lang="kk" hreflang="kk" data-lang="kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
-<li><a href="/ru/activities.html" lang="ru" hreflang="ru" data-lang="ru">RU<span class="visually-hidden"> Русский</span></a></li>
-<li><a href="/en/activities.html" lang="en" hreflang="en" data-lang="en" aria-current="true">EN<span class="visually-hidden"> English</span></a></li>
+<li><a href="/kk/activities.html" lang="kk" hreflang="kk" data-lang="kk" data-testid="lang-kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/activities.html" lang="ru" hreflang="ru" data-lang="ru" data-testid="lang-ru">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/activities.html" lang="en" hreflang="en" data-lang="en" data-testid="lang-en" aria-current="true">EN<span class="visually-hidden"> English</span></a></li>
 </ul>
 </nav>
 </div>
@@ -43,6 +43,7 @@
 <main id="main" class="container" tabindex="-1">
 <h1>Activities and plans</h1>
 <p class="lead">What I am interested in outside the timetable and where I am heading.</p>
+<div data-section="activities">
 <div class="cards cards-two">
 <section class="card" aria-labelledby="interests-heading">
 <span class="tile tile-interests" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5,8.5 l-2,5 l-5,2 l2,-5 z"/></svg></span><h2 id="interests-heading">Interests</h2>
@@ -56,10 +57,11 @@
 <span class="tile tile-extracurricular" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12,20 c-4,-2.6 -7,-5.6 -7,-9.4 c0,-3.6 4.6,-4.8 7,-1.6 c2.4,-3.2 7,-2 7,1.6 c0,3.8 -3,6.8 -7,9.4 z"/></svg></span><h2 id="extracurricular-heading">Extracurricular activities</h2>
 <p>Volunteering at KBTU during my first year.</p>
 </section>
-<section class="card" aria-labelledby="plans-heading">
+<section class="card" data-section="plans" aria-labelledby="plans-heading">
 <span class="tile tile-plans" aria-hidden="true"><svg class="tile-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5,21 V4"/><path d="M5,4 h11 l-2,4 l2,4 H5"/></svg></span><h2 id="plans-heading">Future plans</h2>
 <p>I plan to apply to a university programme in a different major, and to keep building practical software projects.</p>
 </section>
+</div>
 </div>
 </main>
 <footer class="site-footer">

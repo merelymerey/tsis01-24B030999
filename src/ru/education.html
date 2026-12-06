@@ -33,9 +33,9 @@
 </nav>
 <nav class="lang-switch" aria-label="Язык">
 <ul>
-<li><a href="/kk/education.html" lang="kk" hreflang="kk" data-lang="kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
-<li><a href="/ru/education.html" lang="ru" hreflang="ru" data-lang="ru" aria-current="true">RU<span class="visually-hidden"> Русский</span></a></li>
-<li><a href="/en/education.html" lang="en" hreflang="en" data-lang="en">EN<span class="visually-hidden"> English</span></a></li>
+<li><a href="/kk/education.html" lang="kk" hreflang="kk" data-lang="kk" data-testid="lang-kk">KK<span class="visually-hidden"> Қазақша</span></a></li>
+<li><a href="/ru/education.html" lang="ru" hreflang="ru" data-lang="ru" data-testid="lang-ru" aria-current="true">RU<span class="visually-hidden"> Русский</span></a></li>
+<li><a href="/en/education.html" lang="en" hreflang="en" data-lang="en" data-testid="lang-en">EN<span class="visually-hidden"> English</span></a></li>
 </ul>
 </nav>
 </div>
@@ -43,7 +43,7 @@
 <main id="main" class="container" tabindex="-1">
 <h1>Образование</h1>
 <p class="lead">Где учусь сейчас, какая школа была до университета и что изучаю в этом семестре.</p>
-<div class="edu-split">
+<div class="edu-split" data-section="education">
 <figure class="photo">
 <img src="/assets/img/kbtu.webp" width="320" height="180" loading="lazy" alt="Главное здание КБТУ в Алматы">
 <figcaption><a href="https://commons.wikimedia.org/wiki/File:Kazakh-British_Technical_University,_Almaty_(P1180218).jpg" target="_blank" rel="noopener noreferrer">Фото здания КБТУ: Matti Blume, Wikimedia Commons, CC BY-SA 4.0 (обрезано)<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="14" height="14"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden"> (откроется в новой вкладке)</span></a></figcaption>
@@ -68,7 +68,7 @@
 </section>
 </div>
 </div>
-<section aria-labelledby="portfolio-heading">
+<section data-section="subjects" aria-labelledby="portfolio-heading">
 <h2 id="portfolio-heading">Учебное портфолио</h2>
 <p>Предметы осеннего семестра 2026 года. Все они ещё идут, поэтому результатов здесь нет.</p>
 <ul class="subjects">
