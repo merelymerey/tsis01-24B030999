@@ -1,0 +1,23 @@
+{
+  "student_id": "24B030999",
+  "full_name": "Bakhytzhan Merey",
+  "group": "Tue, 13 - 16",
+  "site_url": "https://merey.freedev.app",
+  "repo_url": "https://github.com/merelymerey/tsis01-24B030999",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude Code",
+  "vibe_project_url": "https://github.com/merelymerey/tsis01-24B030999",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "InfinityFree answers the first request of each visitor with a JavaScript anti-bot check that sets a __test cookie; clients without JavaScript cannot reach the site",
+    "The free plan cannot send e-mail, so contact-form messages are stored in a closed file on the host and read through the File Manager",
+    "Kazakh and Russian texts were drafted with AI assistance and checked by the author; no professional translator reviewed them",
+    "All subjects in the learning portfolio are still in progress",
+    "Browser testing covers Chrome on macOS and the testers' phones only"
+  ]
+}
